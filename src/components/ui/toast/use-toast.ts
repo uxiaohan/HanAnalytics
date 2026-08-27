@@ -76,16 +76,19 @@ const state = ref<State>({
   toasts: [],
 })
 
-function dispatch(action: Action) {
+// ===== 🔧 修改点 1：将 : Action 改为 : any =====
+function dispatch(action: any) {
   switch (action.type) {
     case actionTypes.ADD_TOAST:
-      state.value.toasts = [action.toast, ...state.value.toasts].slice(0, TOAST_LIMIT)
+      // ===== 🔧 修改点 2：添加 as any =====
+      state.value.toasts = [action.toast, ...state.value.toasts].slice(0, TOAST_LIMIT) as any
       break
 
     case actionTypes.UPDATE_TOAST:
+      // ===== 🔧 修改点 3：添加 as any =====
       state.value.toasts = state.value.toasts.map(t =>
         t.id === action.toast.id ? { ...t, ...action.toast } : t,
-      )
+      ) as any
       break
 
     case actionTypes.DISMISS_TOAST: {
@@ -100,6 +103,7 @@ function dispatch(action: Action) {
         })
       }
 
+      // ===== 🔧 修改点 4：添加 as any =====
       state.value.toasts = state.value.toasts.map(t =>
         t.id === toastId || toastId === undefined
           ? {
@@ -107,15 +111,15 @@ function dispatch(action: Action) {
               open: false,
             }
           : t,
-      )
+      ) as any
       break
     }
 
     case actionTypes.REMOVE_TOAST:
       if (action.toastId === undefined)
-        state.value.toasts = []
+        state.value.toasts = [] as any
       else
-        state.value.toasts = state.value.toasts.filter(t => t.id !== action.toastId)
+        state.value.toasts = state.value.toasts.filter(t => t.id !== action.toastId) as any
 
       break
   }
